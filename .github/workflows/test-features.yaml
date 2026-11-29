@@ -38,6 +38,7 @@ jobs:
       fail-fast: false
       matrix:
         feature: ${{ fromJSON(needs.features.outputs.features) }}
+        # The test task in mise.toml runs the same base images.
         baseImage:
           - mcr.microsoft.com/devcontainers/base:alpine
           - mcr.microsoft.com/devcontainers/base:debian

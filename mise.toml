@@ -22,7 +22,7 @@ depends = [
 ]
 
 [tasks."fix:prettier"]
-run = "prettier --write --cache-location .prettiercache ."
+run = "prettier --write ."
 
 [tasks.test]
 description = "Run the feature tests that CI runs, for every feature"

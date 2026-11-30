@@ -5,3 +5,5 @@ external-sources=true
 # Bash scripts test with [[ ]]: a shell keyword, so variables in it are
 # not word-split or globbed even when unquoted.
 enable=require-double-brackets
+# Flag functions called in conditions, where set -e is off inside them.
+enable=check-set-e-suppressed

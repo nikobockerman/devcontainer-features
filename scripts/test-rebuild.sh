@@ -130,6 +130,8 @@ cleanup() {
     local id
     for id in $(workspace_containers); do
         if [[ -z "$volume" ]]; then
+            # A failure leaves the volume name empty and cleanup goes on.
+            # shellcheck disable=SC2310
             volume=$(feature_volume "$id" || true)
         fi
         docker rm -f "$id" >/dev/null 2>&1 || true
@@ -138,6 +140,8 @@ cleanup() {
     for id in $images $(workspace_images); do
         docker image rm "$id" >/dev/null 2>&1 || true
     done
+    # A failure skips the report and cleanup goes on.
+    # shellcheck disable=SC2310
     if [[ -n "$(workspace_images)" ]]; then
         echo "Images left behind:" >&2
         docker images --filter "reference=$images_ref" >&2
@@ -204,6 +208,9 @@ for version in "${versions[@]:1}" ""; do
     up --remove-existing-container
     container=$(current_container)
     containers+=("$container")
+    # Without a volume the name is empty and fails the volume check after
+    # the loop, rather than stopping the test here.
+    # shellcheck disable=SC2310
     volumes+=("$(feature_volume "$container" || true)")
     images="$(workspace_images) $images"
     run_in_container on-rebuild.sh "$step"

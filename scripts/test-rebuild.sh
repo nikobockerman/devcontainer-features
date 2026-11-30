@@ -37,7 +37,7 @@ feature=${1:?usage: $0 <feature> [fixture [version...]]}
 repo=$(cd "$(dirname "$0")/.." && pwd)
 fixture=$repo/test/$feature/${2:-rebuild}
 shift $(($# < 2 ? $# : 2))
-if [ ! -d "$fixture" ]; then
+if [[ ! -d "$fixture" ]]; then
     echo "No rebuild fixture at $fixture" >&2
     exit 1
 fi
@@ -106,7 +106,7 @@ published_releases() {
 # rebuilt container must get the same volume.
 use_config() {
     local ref=./$feature
-    if [ -n "${1:-}" ]; then
+    if [[ -n "${1:-}" ]]; then
         ref=$published_ref:$1
     fi
     if ! grep -qF @FEATURE@ "$fixture/devcontainer.json"; then
@@ -119,7 +119,7 @@ use_config() {
 # Prints what a step installs: published version $1 of the feature, or the
 # repository version when $1 is empty.
 describe() {
-    if [ -n "$1" ]; then
+    if [[ -n "$1" ]]; then
         echo "$feature $1"
     else
         echo "the repository version"
@@ -129,7 +129,7 @@ describe() {
 cleanup() {
     local id
     for id in $(workspace_containers); do
-        if [ -z "$volume" ]; then
+        if [[ -z "$volume" ]]; then
             volume=$(feature_volume "$id" || true)
         fi
         docker rm -f "$id" >/dev/null 2>&1 || true
@@ -138,11 +138,11 @@ cleanup() {
     for id in $images $(workspace_images); do
         docker image rm "$id" >/dev/null 2>&1 || true
     done
-    if [ -n "$(workspace_images)" ]; then
+    if [[ -n "$(workspace_images)" ]]; then
         echo "Images left behind:" >&2
         docker images --filter "reference=$images_ref" >&2
     fi
-    if [ -n "$volume" ]; then
+    if [[ -n "$volume" ]]; then
         docker volume rm "$volume" >/dev/null 2>&1 || true
     fi
     rm -rf "$ws"
@@ -158,12 +158,12 @@ for version in "$@"; do
         previous) index=2 ;;
         *) index= ;;
     esac
-    if [ -n "$index" ]; then
-        if [ -z "$releases" ]; then
+    if [[ -n "$index" ]]; then
+        if [[ -z "$releases" ]]; then
             releases=$(published_releases)
         fi
         resolved=$(sed -n "${index}p" <<<"$releases")
-        if [ -z "$resolved" ]; then
+        if [[ -z "$resolved" ]]; then
             echo "::notice::Skipping: $feature has no '$version' release." \
                 "Published releases: ${releases//$'\n'/ }"
             exit 0

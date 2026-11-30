@@ -1,2 +1,7 @@
 # Follow `# shellcheck source=` directives so test scripts can share checks-lib.sh
 external-sources=true
+
+# Optional checks, see `shellcheck --list-optional`.
+# Bash scripts test with [[ ]]: a shell keyword, so variables in it are
+# not word-split or globbed even when unquoted.
+enable=require-double-brackets

@@ -23,7 +23,7 @@ jobs:
           features=$(find src -mindepth 2 -maxdepth 2 -name devcontainer-feature.json -printf '%h\n' \
               | sed 's|^src/||' | sort | jq -Rnc '[inputs]')
           echo "Features: $features"
-          if [ "$features" = "[]" ]; then
+          if [[ "$features" = "[]" ]]; then
               echo "::error::No features found under src"
               exit 1
           fi

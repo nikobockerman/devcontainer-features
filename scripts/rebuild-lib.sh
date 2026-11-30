@@ -17,7 +17,7 @@ check() {
 }
 
 report_results() {
-    if [ "$failed" -ne 0 ]; then
+    if [[ "$failed" -ne 0 ]]; then
         echo "Some checks failed"
         exit 1
     fi

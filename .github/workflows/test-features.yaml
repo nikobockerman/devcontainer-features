@@ -141,9 +141,11 @@ jobs:
           FEATURE: ${{ matrix.feature }}
           FIXTURE: ${{ matrix.fixture }}
           FROM: ${{ matrix.from }}
-        # FROM is split into one argument per version on purpose: it lists the
-        # published versions to start from, oldest first.
-        run: mise run test:rebuild "$FEATURE" "$FIXTURE" $FROM
+        run: |
+          # FROM is split into one argument per version on purpose: it lists
+          # the published versions to start from, oldest first.
+          # shellcheck disable=SC2086
+          mise run test:rebuild "$FEATURE" "$FIXTURE" $FROM
 
   test-global:
     runs-on: ubuntu-latest

@@ -1,13 +1,17 @@
 [tools]
 "npm:@devcontainers/cli" = "0.88.0"
 jq = "1.8.1"
+"pipx:shellcheck-gha" = "0.1.2"
 prettier = "3.8.5"
 shellcheck = "0.11.0"
+# mise installs the pipx: tools above with uv
+uv = "0.13.8"
 
 [tasks.check]
 depends = [
     "check:prettier",
-    "check:shellcheck"
+    "check:shellcheck",
+    "check:shellcheck-gha"
 ]
 
 [tasks."check:prettier"]
@@ -15,6 +19,10 @@ run = "prettier --check ."
 
 [tasks."check:shellcheck"]
 run = "git ls-files -z -- '*.sh' | xargs -0 shellcheck"
+
+[tasks."check:shellcheck-gha"]
+description = "Run shellcheck on the run: scripts in .github"
+run = "shellcheck-gha .github"
 
 [tasks.fix]
 depends = [

@@ -34,6 +34,12 @@ jobs:
     with:
       task: check:shellcheck
 
+  check-shellcheck-gha:
+    needs: mise-cache
+    uses: ./.github/workflows/mise-task.yaml
+    with:
+      task: check:shellcheck-gha
+
   test-features:
     needs: mise-cache
     uses: ./.github/workflows/test-features.yaml
@@ -44,6 +50,7 @@ jobs:
       - check-feature-configs
       - check-prettier
       - check-shellcheck
+      - check-shellcheck-gha
       - test-features
     runs-on: ubuntu-latest
     timeout-minutes: 10

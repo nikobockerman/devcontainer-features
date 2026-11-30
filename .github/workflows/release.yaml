@@ -71,7 +71,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           # Commit as the App's bot user
-          bot="$APP_SLUG[bot]"
+          bot="${APP_SLUG}[bot]"
           bot_id=$(gh api "users/$bot" --jq .id)
           git config --global user.name "$bot"
           git config --global user.email "$bot_id+$bot@users.noreply.github.com"

@@ -19,26 +19,9 @@ jobs:
   mise-cache:
     uses: ./.github/workflows/mise-prepare-cache.yaml
 
-  check-feature-configs:
-    uses: ./.github/workflows/check-feature-configs.yaml
-
-  check-prettier:
+  checks:
     needs: mise-cache
-    uses: ./.github/workflows/mise-task.yaml
-    with:
-      task: check:prettier
-
-  check-shellcheck:
-    needs: mise-cache
-    uses: ./.github/workflows/mise-task.yaml
-    with:
-      task: check:shellcheck
-
-  check-shellcheck-gha:
-    needs: mise-cache
-    uses: ./.github/workflows/mise-task.yaml
-    with:
-      task: check:shellcheck-gha
+    uses: ./.github/workflows/checks.yaml
 
   test-features:
     needs: mise-cache
@@ -47,10 +30,7 @@ jobs:
   check:
     if: always()
     needs:
-      - check-feature-configs
-      - check-prettier
-      - check-shellcheck
-      - check-shellcheck-gha
+      - checks
       - test-features
     runs-on: ubuntu-latest
     timeout-minutes: 10

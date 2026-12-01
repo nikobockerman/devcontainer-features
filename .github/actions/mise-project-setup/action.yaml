@@ -41,7 +41,7 @@ runs:
         # Ensure tools are installed properly
         mise ls --current
         count=$(mise ls --current --missing --no-header | wc -l)
-        if [ "$count" -gt 0 ]; then
+        if [[ "$count" -gt 0 ]]; then
           echo "::error::Count of missing tools: $count"
           exit 1
         else

@@ -16,7 +16,7 @@ corepack yarn add is-number@7.0.0
 # Yarn also copies what it downloads to a mirror in the home directory.
 # on-rebuild.sh checks that the new container starts without it, which
 # only means something if this is where the mirror is.
-if [ ! -d "$HOME/.yarn/berry/cache" ]; then
+if [[ ! -d "$HOME/.yarn/berry/cache" ]]; then
     echo "Yarn's mirror is not at $HOME/.yarn/berry/cache" >&2
     exit 1
 fi

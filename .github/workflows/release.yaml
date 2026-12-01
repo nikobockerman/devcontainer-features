@@ -27,7 +27,7 @@ jobs:
           conclusion=$(gh api \
               "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=check&filter=latest" \
               --jq '[.check_runs[] | select(.app.slug == "github-actions")][0].conclusion // "pending or missing"')
-          if [ "$conclusion" != "success" ]; then
+          if [[ "$conclusion" != "success" ]]; then
               echo "::error::CI check on $GITHUB_SHA is $conclusion, not success"
               exit 1
           fi

@@ -1,2 +1,25 @@
 # Follow `# shellcheck source=` directives so test scripts can share checks-lib.sh
 external-sources=true
+
+# Optional checks, see `shellcheck --list-optional`.
+# Bash scripts test with [[ ]]: a shell keyword, so variables in it are
+# not word-split or globbed even when unquoted.
+enable=require-double-brackets
+# Flag functions called in conditions, where set -e is off inside them.
+enable=check-set-e-suppressed
+# Checks that the scripts already pass, to keep it that way.
+enable=add-default-case
+enable=avoid-negated-conditions
+enable=avoid-nullary-conditions
+enable=deprecate-which
+enable=quote-safe-variables
+enable=useless-use-of-cat
+# Not enabled:
+# - check-extra-masked-returns: most findings are $(...) in a test or a
+#   message. In a test, a failing command fails the test, or, for
+#   test -z, an earlier check has already confirmed the path. In a
+#   message, it only shortens the message.
+# - check-unassigned-uppercase: the uppercase variables come from the
+#   environment (env:, containerEnv, the rebuild test), which shellcheck
+#   cannot see.
+# - require-variable-braces: braces around every variable, style only.

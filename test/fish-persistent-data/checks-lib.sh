@@ -27,7 +27,7 @@ check_feature_setup() {
 
     check_owned_by_user "mountpoint" "$mountpoint"
     local dir=$datadir
-    while [ "$dir" != "$HOME" ]; do
+    while [[ "$dir" != "$HOME" ]]; do
         check_owned_by_user "$dir" "$dir"
         dir=$(dirname "$dir")
     done

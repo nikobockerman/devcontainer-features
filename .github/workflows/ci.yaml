@@ -11,9 +11,12 @@ on:
 permissions:
   contents: read
 
+# A group per PR, so a new push cancels only that PR's outdated run.
+# Every run on main gets a group of its own (run_id), so main runs are
+# never cancelled: release needs a green check on the released commit.
 concurrency:
-  group: ci
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref_name == 'main' && github.run_id || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   mise-cache:

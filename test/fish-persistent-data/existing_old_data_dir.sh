@@ -23,11 +23,12 @@ create_fixture_home() {
 # Runs onCreate.sh with a fixture home and checks that its data dir is kept
 # aside under the expected name.
 check_kept_aside_as() {
-    local home=$1 expected=$2 output status
+    local home=$1 expected=$2 output status target
     output=$(HOME=$home sh "$on_create" 2>&1) && status=0 || status=$?
     echo "$output"
     check "$home: onCreate succeeds" test "$status" -eq 0
-    check "$home: data dir points to mountpoint" test "$(readlink "$home/.local/share/fish")" = "$mountpoint"
+    target=$(readlink "$home/.local/share/fish")
+    check "$home: data dir points to mountpoint" test "$target" = "$mountpoint"
     check "$home: data dir is kept aside as $expected" grep -qF 'current' "$home/.local/share/$expected/fish_history"
 }
 
@@ -62,7 +63,9 @@ mkdir "$fixtures/symlink-target"
 ln -s "$fixtures/symlink-target" "$home/.local/share/fish-old"
 check_kept_aside_as "$home" fish-old.1
 check "$home: symlink named fish-old is kept" test -L "$home/.local/share/fish-old"
-check "$home: nothing is moved into the symlink target" test -z "$(ls -A "$fixtures/symlink-target")"
+entries=$(ls -A "$fixtures/symlink-target") && status=0 || status=$?
+check "$home: symlink target can be listed" test "$status" -eq 0
+check "$home: nothing is moved into the symlink target" test -z "$entries"
 
 # The real data dir from container creation is untouched by the other runs.
 check_feature_setup

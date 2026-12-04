@@ -15,10 +15,12 @@ check_feature_setup() {
     check "YARN_ENABLE_GLOBAL_CACHE is false" test "$YARN_ENABLE_GLOBAL_CACHE" = false
     check "YARN_CACHE_FOLDER points to mountpoint" test "$YARN_CACHE_FOLDER" = "$mountpoint"
 
-    check "mountpoint user" test "$(stat -c '%U' "$mountpoint")" = "$user"
-    check "mountpoint group" test "$(stat -c '%G' "$mountpoint")" = "$group"
-    local perm
+    local owner owner_group perm
+    owner=$(stat -c '%U' "$mountpoint")
+    owner_group=$(stat -c '%G' "$mountpoint")
     perm=$(stat -c '%a' "$mountpoint")
+    check "mountpoint user" test "$owner" = "$user"
+    check "mountpoint group" test "$owner_group" = "$group"
     check "mountpoint permissions" test "${perm:0:1}" = 7
 
     local probe

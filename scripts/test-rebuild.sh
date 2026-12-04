@@ -45,11 +45,13 @@ published_ref=ghcr.io/nikobockerman/devcontainer-features/$feature
 
 # Physical path, so that it matches the label the CLI puts on the container
 # even where the temp dir is behind a symlink (/var -> /private/var on macOS).
-ws=$(cd "$(mktemp -d)" && pwd -P)
+ws=$(mktemp -d)
+ws=$(cd "$ws" && pwd -P)
 # The CLI names the images it builds after the workspace folder in
 # lowercase: vsc-<folder>-<hash>, with -features and, where it changes the
 # user's UID to match the host user, -uid images on top.
-images_ref="vsc-$(basename "$ws" | tr '[:upper:]' '[:lower:]')-*"
+ws_name=$(basename "$ws" | tr '[:upper:]' '[:lower:]')
+images_ref="vsc-$ws_name-*"
 token=$(date +%s)-$RANDOM
 # Published releases, newest first, fetched once when a version needs them.
 releases=
@@ -127,7 +129,7 @@ describe() {
 }
 
 cleanup() {
-    local id
+    local id left
     for id in $(workspace_containers); do
         if [[ -z "$volume" ]]; then
             # A failure leaves the volume name empty and cleanup goes on.
@@ -142,7 +144,7 @@ cleanup() {
     done
     # A failure skips the report and cleanup goes on.
     # shellcheck disable=SC2310
-    if [[ -n "$(workspace_images)" ]]; then
+    if left=$(workspace_images) && [[ -n "$left" ]]; then
         echo "Images left behind:" >&2
         docker images --filter "reference=$images_ref" >&2
     fi
@@ -183,7 +185,8 @@ cp -R "$fixture"/. "$ws/.devcontainer/"
 cp -R "$repo/src/$feature" "$ws/.devcontainer/$feature"
 cp "$repo/scripts/rebuild-lib.sh" "$ws/.devcontainer/"
 
-echo "::group::Create container with $(describe "${versions[0]:-}") and write data"
+description=$(describe "${versions[0]:-}")
+echo "::group::Create container with $description and write data"
 use_config "${versions[0]:-}"
 up
 containers=("$(current_container)")
@@ -203,7 +206,8 @@ echo "::endgroup::"
 # (the empty string).
 for version in "${versions[@]:1}" ""; do
     step=$((step + 1))
-    echo "::group::Rebuild container with $(describe "$version") and check data"
+    description=$(describe "$version")
+    echo "::group::Rebuild container with $description and check data"
     use_config "$version"
     up --remove-existing-container
     container=$(current_container)

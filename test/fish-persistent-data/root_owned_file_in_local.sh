@@ -9,6 +9,7 @@ check_feature_setup
 
 file=$HOME/.local/share/man/man1/bandit.1
 check "fixture: Dockerfile created $file" test -e "$file"
-check "root-owned file is left untouched" test "$(stat -c '%U' "$file")" = root
+owner=$(stat -c '%U' "$file")
+check "root-owned file is left untouched" test "$owner" = root
 
 reportResults

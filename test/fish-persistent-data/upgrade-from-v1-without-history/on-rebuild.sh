@@ -9,15 +9,17 @@ entry() {
 }
 
 check "1.x subdirectory is removed" test ! -e "$mountpoint/fish"
-check "fish data dir links to the volume root" \
-    test "$(readlink "$HOME/.local/share/fish")" = "$mountpoint"
+target=$(readlink "$HOME/.local/share/fish")
+check "fish data dir links to the volume root" test "$target" = "$mountpoint"
 for ((step = 1; step < REBUILD_STEP; step++)); do
+    line=$(entry "$step")
     check "history from after upgrade $step is present" \
-        grep -qF -- "$(entry "$step")" "$mountpoint/fish_history"
+        grep -qF -- "$line" "$mountpoint/fish_history"
 done
+line=$(entry "$REBUILD_STEP")
 check "fish writes history to the volume" \
-    fish -c "history append '$(entry "$REBUILD_STEP")'"
+    fish -c "history append '$line'"
 check "history has the entry from after upgrade $REBUILD_STEP" \
-    grep -qF -- "$(entry "$REBUILD_STEP")" "$mountpoint/fish_history"
+    grep -qF -- "$line" "$mountpoint/fish_history"
 
 report_results

@@ -9,8 +9,8 @@ entry="echo after-rebuild-$REBUILD_TOKEN"
 
 check "self-link in the volume is removed" test ! -L "$mountpoint/fish"
 check "nothing is left in its place" test ! -e "$mountpoint/fish"
-check "fish data dir links to the volume root" \
-    test "$(readlink "$HOME/.local/share/fish")" = "$mountpoint"
+target=$(readlink "$HOME/.local/share/fish")
+check "fish data dir links to the volume root" test "$target" = "$mountpoint"
 check "history from before the rebuild is present" \
     grep -qF -- "echo before-rebuild-$REBUILD_TOKEN" "$history"
 check "fish appends to the history" fish -c "history append '$entry'"

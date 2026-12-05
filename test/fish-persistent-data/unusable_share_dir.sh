@@ -32,14 +32,16 @@ root_cause="feature or Dockerfile step that runs as root"
 
 # Created as root by the Dockerfile
 home=/opt/broken-homes/share
-check "fixture: Dockerfile created $home/.local/share as root" test "$(stat -c '%U' "$home/.local/share")" = root
+owner=$(stat -c '%U' "$home/.local/share")
+check "fixture: Dockerfile created $home/.local/share as root" test "$owner" = root
 check_fails_clearly "$home" "$home/.local/share" \
     "not writable by $user (owner: root)" "$root_cause" "chown it to $user"
 check "$home: existing data dir is not moved" test -d "$home/.local/share/fish"
 check "$home: no fish-old is created" test ! -e "$home/.local/share/fish-old"
 
 home=/opt/broken-homes/local
-check "fixture: Dockerfile created $home/.local as root" test "$(stat -c '%U' "$home/.local")" = root
+owner=$(stat -c '%U' "$home/.local")
+check "fixture: Dockerfile created $home/.local as root" test "$owner" = root
 check_fails_clearly "$home" "$home/.local" \
     "not writable by $user (owner: root)" "$root_cause"
 check "$home: share dir is not created" test ! -e "$home/.local/share"
@@ -53,7 +55,8 @@ mkdir -p "$home/.local/share"
 chmod 555 "$home/.local/share"
 check_fails_clearly "$home" "$home/.local/share" \
     "not writable by $user (owner: $user, mode: dr-xr-xr-x)" "Make it writable by $user"
-check "$home: error does not blame root" test "$(grep -cF "$root_cause" <<<"$output")" = 0
+blames=$(grep -cF "$root_cause" <<<"$output")
+check "$home: error does not blame root" test "$blames" = 0
 
 home=$fixtures/dangling-symlink
 mkdir -p "$home/.local"
@@ -70,7 +73,8 @@ home=$fixtures/missing-share
 mkdir -p "$home/.local"
 run_on_create "$home"
 check "$home: onCreate succeeds when share dir is missing" test "$status" -eq 0
-check "$home: data dir points to mountpoint" test "$(readlink "$home/.local/share/fish")" = "$mountpoint"
+target=$(readlink "$home/.local/share/fish")
+check "$home: data dir points to mountpoint" test "$target" = "$mountpoint"
 
 # The real data dir from container creation is untouched by the other runs.
 check_feature_setup

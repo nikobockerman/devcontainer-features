@@ -4,18 +4,27 @@ set -e
 mount_point="/mnt/fish-persistent-data"
 user_share_dir=$HOME/.local/share
 user_fish_data_dir=$user_share_dir/fish
+uid=$(id -u)
+gid=$(id -g)
+user=$(id -un)
 
 
 sudo() {
-    if [ "$(id -u)" -eq 0 ]; then
+    if [ "$uid" -eq 0 ]; then
         "$@"
     else
         command sudo "$@"
     fi
 }
 
+# Prints the target of symlink $1, or nothing if $1 is not a symlink.
+link_target() {
+    if [ -L "$1" ]; then
+        readlink "$1"
+    fi
+}
+
 # Fail early with a clear message if the user cannot create the data dir symlink
-user=$(id -un)
 fail() {
     {
         echo "fish-persistent-data: $1"
@@ -44,13 +53,14 @@ elif [ ! -w "$dir_to_write" ]; then
             "Something in the image, such as a feature or Dockerfile step that runs as root, created it." \
             "Create it as $user or chown it to $user in the image."
     else
-        fail "$dir_to_write is not writable by $user (owner: $owner, mode: $(stat -L -c '%A' "$dir_to_write"))." \
+        mode=$(stat -L -c '%A' "$dir_to_write")
+        fail "$dir_to_write is not writable by $user (owner: $owner, mode: $mode)." \
             "Make it writable by $user in the image."
     fi
 fi
 
 # Prepare mounted volume permissions
-sudo chown "$(id -un)":"$(id -gn)" "$mount_point"
+sudo chown "$uid:$gid" "$mount_point"
 
 # Migrate from versions 1.0.*: move fish data from the old location to the new
 # one and remove the old data dir symlink
@@ -60,7 +70,8 @@ prev_fish_persistent_dir="$mount_point"/fish
 # example when it was rerun by hand or the home directory is persisted.
 # That is not 1.0.* data: following it would move the volume's contents
 # onto themselves.
-if [ -L "$prev_fish_persistent_dir" ] && [ "$(readlink "$prev_fish_persistent_dir")" = "$mount_point" ]; then
+prev_target=$(link_target "$prev_fish_persistent_dir")
+if [ "$prev_target" = "$mount_point" ]; then
     echo "Removing symlink $prev_fish_persistent_dir -> $mount_point left by versions 2.0.0 to 2.0.3"
     rm "$prev_fish_persistent_dir"
 fi
@@ -75,12 +86,14 @@ if [ -d "$prev_fish_persistent_dir" ] && [ ! -L "$prev_fish_persistent_dir" ]; t
     done
     rmdir "$prev_fish_persistent_dir"
 fi
-if [ -L "$user_fish_data_dir" ] && [ "$(readlink "$user_fish_data_dir")" = "$prev_fish_persistent_dir" ]; then
+data_dir_target=$(link_target "$user_fish_data_dir")
+if [ "$data_dir_target" = "$prev_fish_persistent_dir" ]; then
     echo "Removing symlink $user_fish_data_dir -> $prev_fish_persistent_dir left by version 1.0.*"
     rm "$user_fish_data_dir"
 fi
 
-if [ -L "$user_fish_data_dir" ] && [ "$(readlink "$user_fish_data_dir")" = "$mount_point" ]; then
+data_dir_target=$(link_target "$user_fish_data_dir")
+if [ "$data_dir_target" = "$mount_point" ]; then
     echo "$user_fish_data_dir already points to $mount_point"
 else
     # Keep whatever is at the fish data directory path aside under the first
@@ -93,7 +106,7 @@ else
             aside_path=$user_fish_data_dir-old.$n
         done
         if [ -L "$user_fish_data_dir" ]; then
-            echo "Moving existing symlink $user_fish_data_dir -> $(readlink "$user_fish_data_dir") to $aside_path"
+            echo "Moving existing symlink $user_fish_data_dir -> $data_dir_target to $aside_path"
         else
             echo "Moving existing $user_fish_data_dir to $aside_path"
         fi

@@ -9,8 +9,8 @@ check_feature_setup
 
 first="echo first-$RANDOM"
 second="echo second-$RANDOM"
-check "fish resolves its data dir to the symlink" \
-    test "$(fish -c "echo \$__fish_user_data_dir")" = "$datadir"
+fish_datadir=$(fish -c "echo \$__fish_user_data_dir")
+check "fish resolves its data dir to the symlink" test "$fish_datadir" = "$datadir"
 check "fish records history" fish -c "history append '$first'"
 check "history is stored on the volume" grep -qF -- "$first" "$mountpoint/fish_history"
 

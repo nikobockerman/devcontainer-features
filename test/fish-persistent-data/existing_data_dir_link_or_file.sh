@@ -12,11 +12,12 @@ on_create=/usr/local/share/github-nikobockerman/devcontainer-features/fish-persi
 # Runs onCreate.sh with a fixture home and checks that it links the data dir
 # to the mountpoint. Leaves the output of onCreate.sh in $output.
 check_on_create_links_data_dir() {
-    local home=$1 status
+    local home=$1 status target
     output=$(HOME=$home sh "$on_create" 2>&1) && status=0 || status=$?
     echo "$output"
     check "$home: onCreate succeeds" test "$status" -eq 0
-    check "$home: data dir points to mountpoint" test "$(readlink "$home/.local/share/fish")" = "$mountpoint"
+    target=$(readlink "$home/.local/share/fish")
+    check "$home: data dir points to mountpoint" test "$target" = "$mountpoint"
 }
 
 fixtures=$(mktemp -d)
@@ -28,7 +29,8 @@ home=$fixtures/symlink-to-mountpoint
 mkdir -p "$home/.local/share"
 ln -s "$mountpoint" "$home/.local/share/fish"
 check_on_create_links_data_dir "$home"
-check "$home: nothing is kept aside" test "$(ls -A "$home/.local/share")" = fish
+entries=$(ls -A "$home/.local/share")
+check "$home: nothing is kept aside" test "$entries" = fish
 check "$home: reports the existing link" grep -qF "$home/.local/share/fish already points to $mountpoint" <<<"$output"
 
 # The link that versions 1.0.* created at image build time, left dangling
@@ -37,7 +39,8 @@ home=$fixtures/v1-symlink
 mkdir -p "$home/.local/share"
 ln -s "$mountpoint/fish" "$home/.local/share/fish"
 check_on_create_links_data_dir "$home"
-check "$home: nothing is kept aside" test "$(ls -A "$home/.local/share")" = fish
+entries=$(ls -A "$home/.local/share")
+check "$home: nothing is kept aside" test "$entries" = fish
 check "$home: reports removing the v1 link" grep -qF "Removing symlink $home/.local/share/fish -> $mountpoint/fish left by version 1.0.*" <<<"$output"
 
 # The same link with 1.0.* data still on the volume
@@ -48,7 +51,8 @@ v1_file=v1-probe-$RANDOM
 mkdir "$mountpoint/fish"
 echo v1 >"$mountpoint/fish/$v1_file"
 check_on_create_links_data_dir "$home"
-check "$home: nothing is kept aside" test "$(ls -A "$home/.local/share")" = fish
+entries=$(ls -A "$home/.local/share")
+check "$home: nothing is kept aside" test "$entries" = fish
 check "$home: v1 data is migrated" grep -qxF v1 "$mountpoint/$v1_file"
 check "$home: v1 data dir is removed" test ! -e "$mountpoint/fish"
 check "$home: reports removing the v1 link" grep -qF "Removing symlink $home/.local/share/fish -> $mountpoint/fish left by version 1.0.*" <<<"$output"
@@ -59,22 +63,26 @@ home=$fixtures/symlink-to-dir
 mkdir -p "$home/.local/share"
 ln -s "$fixtures/target-dir" "$home/.local/share/fish"
 check_on_create_links_data_dir "$home"
-check "$home: symlink is kept aside as fish-old" test "$(readlink "$home/.local/share/fish-old")" = "$fixtures/target-dir"
+target=$(readlink "$home/.local/share/fish-old")
+check "$home: symlink is kept aside as fish-old" test "$target" = "$fixtures/target-dir"
 check "$home: reports keeping the symlink aside" grep -qF "Moving existing symlink $home/.local/share/fish -> $fixtures/target-dir to $home/.local/share/fish-old" <<<"$output"
-check "$home: symlink target is untouched" test "$(ls -A "$fixtures/target-dir")" = fish_history
+entries=$(ls -A "$fixtures/target-dir")
+check "$home: symlink target is untouched" test "$entries" = fish_history
 
 home=$fixtures/dangling-symlink
 mkdir -p "$home/.local/share"
 ln -s /nonexistent "$home/.local/share/fish"
 check_on_create_links_data_dir "$home"
-check "$home: symlink is kept aside as fish-old" test "$(readlink "$home/.local/share/fish-old")" = /nonexistent
+target=$(readlink "$home/.local/share/fish-old")
+check "$home: symlink is kept aside as fish-old" test "$target" = /nonexistent
 check "$home: reports keeping the symlink aside" grep -qF "Moving existing symlink $home/.local/share/fish -> /nonexistent to $home/.local/share/fish-old" <<<"$output"
 
 home=$fixtures/symlink-to-file
 mkdir -p "$home/.local/share"
 ln -s "$fixtures/target-file" "$home/.local/share/fish"
 check_on_create_links_data_dir "$home"
-check "$home: symlink is kept aside as fish-old" test "$(readlink "$home/.local/share/fish-old")" = "$fixtures/target-file"
+target=$(readlink "$home/.local/share/fish-old")
+check "$home: symlink is kept aside as fish-old" test "$target" = "$fixtures/target-file"
 check "$home: symlink target is untouched" grep -qxF current "$fixtures/target-file"
 check "$home: reports keeping the symlink aside" grep -qF "Moving existing symlink $home/.local/share/fish -> $fixtures/target-file to $home/.local/share/fish-old" <<<"$output"
 

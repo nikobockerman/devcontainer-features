@@ -9,11 +9,12 @@ mountpoint=/mnt/fish-persistent-data
 datadir=$HOME/.local/share/fish
 
 check_owned_by_user() {
-    local label=$1 path=$2
-    check "$label user" test "$(stat -c '%U' "$path")" = "$user"
-    check "$label group" test "$(stat -c '%G' "$path")" = "$group"
-    local perm
+    local label=$1 path=$2 owner owner_group perm
+    owner=$(stat -c '%U' "$path")
+    owner_group=$(stat -c '%G' "$path")
     perm=$(stat -c '%a' "$path")
+    check "$label user" test "$owner" = "$user"
+    check "$label group" test "$owner_group" = "$group"
     check "$label permissions" test "${perm:0:1}" = 7
 }
 
@@ -23,7 +24,9 @@ check_feature_setup() {
 
     check "mount exists" grep -q " $mountpoint " /proc/mounts
     check "data dir is a symlink" test -L "$datadir"
-    check "data dir points to mountpoint" test "$(readlink "$datadir")" = "$mountpoint"
+    local target
+    target=$(readlink "$datadir")
+    check "data dir points to mountpoint" test "$target" = "$mountpoint"
 
     check_owned_by_user "mountpoint" "$mountpoint"
     local dir=$datadir

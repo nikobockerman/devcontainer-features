@@ -1,5 +1,5 @@
 [tools]
-"npm:@devcontainers/cli" = "0.88.0"
+"npm:@devcontainers/cli" = "0.91.0"
 jq = "1.8.2"
 "pipx:shellcheck-gha" = "0.1.2"
 prettier = "3.8.5"

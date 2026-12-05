@@ -1,0 +1,17 @@
+# The checks that actionlint makes, plus jactionlint's bug detectors.
+# The default profile adds security and policy rules.
+profile: correctness
+
+rules:
+  # jactionlint shellchecks a bash run: script as if it started with
+  # set -eo pipefail. GitHub adds pipefail only when shell: bash is
+  # written out, at the step or in defaults.run, so require that.
+  require-shell: error
+
+# The config cannot require shellcheck: without it jactionlint only
+# prints a note, so the mise task passes --shellcheck=shellcheck.
+shellcheck:
+  # jactionlint runs shellcheck with --norc unless an rc file is named
+  # here. Use the repository's, so run: scripts get the same optional
+  # checks as the *.sh files.
+  rcfile: .shellcheckrc

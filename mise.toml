@@ -22,7 +22,19 @@ run = "jactionlint --shellcheck=shellcheck"
 run = "prettier --check ."
 
 [tasks."check:shellcheck"]
-run = "git ls-files -z -- '*.sh' | xargs -0 shellcheck"
+# These onCreate.sh scripts are left out of check-extra-masked-returns
+# until their fixes are released with each feature's next version.
+run = [
+    '''git ls-files -z -- '*.sh' \
+        ':!:src/fish-persistent-data/onCreate.sh' \
+        ':!:src/poetry-persistent-cache/onCreate.sh' \
+        ':!:src/yarn-persistent-cache/onCreate.sh' |
+        xargs -0 shellcheck''',
+    '''shellcheck --exclude=SC2312 \
+        src/fish-persistent-data/onCreate.sh \
+        src/poetry-persistent-cache/onCreate.sh \
+        src/yarn-persistent-cache/onCreate.sh''',
+]
 
 [tasks.fix]
 depends = [

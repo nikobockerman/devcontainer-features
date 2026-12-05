@@ -29,14 +29,14 @@ jobs:
               validate-only: "true"
               base-path-to-features: "./src"
 
+          - name: Run task - check:jactionlint
+            run: mise run check:jactionlint
+            shell: bash
+
           - name: Run task - check:prettier
             run: mise run check:prettier
             shell: bash
 
           - name: Run task - check:shellcheck
             run: mise run check:shellcheck
-            shell: bash
-
-          - name: Run task - check:shellcheck-gha
-            run: mise run check:shellcheck-gha
             shell: bash

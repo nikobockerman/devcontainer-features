@@ -31,7 +31,7 @@ jobs:
     uses: $/.github/workflows/test-features.yaml
 
   check:
-    if: always()
+    if: ${{ always() }}
     needs:
       - checks
       - test-features

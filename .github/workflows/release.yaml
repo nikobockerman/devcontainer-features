@@ -1,10 +1,9 @@
 name: Release dev container features & Generate Documentation
 on:
   workflow_dispatch:
-permissions:
-  checks: read
-  contents: write
-  packages: write
+# Each job grants its own permissions, so a job added later starts
+# with none instead of inheriting write access.
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}
@@ -16,6 +15,13 @@ jobs:
     # environment, which only allows the main branch.
     environment: release
     runs-on: ubuntu-latest
+    permissions:
+      # Read the CI result of the released commit
+      checks: read
+      # Push a git tag for each published feature version
+      contents: write
+      # Publish the features to ghcr.io
+      packages: write
     steps:
       - name: Require green CI on the released commit
         env:

@@ -1,6 +1,7 @@
-# The checks that actionlint makes, plus jactionlint's bug detectors.
-# The default profile adds security and policy rules.
-profile: correctness
+# The checks that actionlint makes and jactionlint's bug detectors,
+# plus its security and policy rules. The pedantic profile would add
+# noisier rules on top.
+profile: default
 
 rules:
   # jactionlint shellchecks a bash run: script as if it started with

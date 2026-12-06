@@ -1,2 +1,6 @@
 # Generated readme files for features
 /src/*/README.md
+# Dependency graphs that `mise lock` writes for the npm tools. mise.lock
+# records a digest of each, so reformatting one breaks the locked
+# install until `mise lock` records the new digest.
+/.mise/locks/

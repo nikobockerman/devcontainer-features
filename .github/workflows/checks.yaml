@@ -33,6 +33,10 @@ jobs:
             run: mise run check:jactionlint
             shell: bash
 
+          - name: Run task - check:mise-lock
+            run: mise run check:mise-lock
+            shell: bash
+
           - name: Run task - check:prettier
             run: mise run check:prettier
             shell: bash

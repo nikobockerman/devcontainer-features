@@ -1,5 +1,5 @@
 [tools]
-"npm:@devcontainers/cli" = "0.88.0"
+"npm:@devcontainers/cli" = "0.91.0"
 jactionlint = "2.6.0"
 jq = "1.8.2"
 # Node.js for the tools mise installs from npm. Without this pin, they

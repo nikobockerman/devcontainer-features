@@ -50,10 +50,10 @@ checksum = "sha256:aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz"
 
 [[tools."npm:@devcontainers/cli"]]
-version = "0.88.0"
-aube = { path = ".mise/locks/npm-devcontainers-cli/0.88.0", digest = "sha256:15003bb600977d8402dc9514de139f76a3cb93db2a8f580c52df888ef43eaba3" }
+version = "0.91.0"
+aube = { path = ".mise/locks/npm-devcontainers-cli/0.91.0", digest = "sha256:95766e5b4b0ce6661ee04aa534e4a549d82b312723ca778b5e98968d398f0741" }
 backend = "npm:@devcontainers/cli"
-specifiers = ["0.88.0"]
+specifiers = ["0.91.0"]
 
 [[tools.prettier]]
 version = "3.10.1"

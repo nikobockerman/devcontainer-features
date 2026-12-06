@@ -16,6 +16,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # check:feature-versions compares the features with their
+          # release tags.
+          fetch-tags: true
 
       - name: Install tools
         uses: $/.github/actions/mise-project-setup
@@ -28,6 +32,10 @@ jobs:
             with:
               validate-only: "true"
               base-path-to-features: "./src"
+
+          - name: Run task - check:feature-versions
+            run: mise run check:feature-versions
+            shell: bash
 
           - name: Run task - check:jactionlint
             run: mise run check:jactionlint

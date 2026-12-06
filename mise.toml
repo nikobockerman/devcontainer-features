@@ -17,11 +17,16 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 
 [tasks.check]
 depends = [
+    "check:feature-versions",
     "check:jactionlint",
     "check:mise-lock",
     "check:prettier",
     "check:shellcheck"
 ]
+
+[tasks."check:feature-versions"]
+description = "Check that a feature changed since its release has a newer, unreleased version"
+run = "scripts/check-feature-versions.sh"
 
 [tasks."check:jactionlint"]
 description = "Lint the workflows and actions in .github, run: scripts included"

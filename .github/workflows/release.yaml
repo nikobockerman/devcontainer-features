@@ -10,11 +10,12 @@ concurrency:
 
 jobs:
   deploy:
+    name: Publish features and open a docs PR
     if: ${{ github.ref == 'refs/heads/main' }}
     # The GitHub App's client ID and private key live in this
     # environment, which only allows the main branch.
     environment: release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # A release takes a few minutes. Without a limit, a hung step would
     # hold the runner for six hours.
     timeout-minutes: 15

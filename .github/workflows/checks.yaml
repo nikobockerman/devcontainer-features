@@ -9,6 +9,7 @@ jobs:
   # parallel steps instead of paying for a runner, checkout and tool
   # setup each.
   checks:
+    name: Lint and validate
     runs-on: ubuntu-26.04
     timeout-minutes: 15
 

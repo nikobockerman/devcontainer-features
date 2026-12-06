@@ -30,7 +30,10 @@ jobs:
     needs: mise-cache
     uses: $/.github/workflows/test-features.yaml
 
+  # The ruleset on main requires a check named "check", and release.yaml
+  # looks for it by that name, so keep the name in step with both.
   check:
+    name: check
     if: ${{ always() }}
     needs:
       - checks

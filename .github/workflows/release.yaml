@@ -10,6 +10,7 @@ concurrency:
 
 jobs:
   deploy:
+    name: Publish features and open a docs PR
     if: ${{ github.ref == 'refs/heads/main' }}
     # The GitHub App's client ID and private key live in this
     # environment, which only allows the main branch.

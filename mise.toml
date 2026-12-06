@@ -18,6 +18,7 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 [tasks.check]
 depends = [
     "check:jactionlint",
+    "check:mise-lock",
     "check:prettier",
     "check:shellcheck"
 ]
@@ -27,6 +28,12 @@ description = "Lint the workflows and actions in .github, run: scripts included"
 # Without --shellcheck, a missing shellcheck only prints a note and the
 # run: scripts go unchecked; with it, jactionlint fails instead.
 run = "jactionlint --shellcheck=shellcheck"
+
+[tasks."check:mise-lock"]
+description = "Check that mise.lock matches mise.toml on every locked platform"
+# A locked install checks only the platform it runs on; this checks the
+# others too, and the npm package graphs, without the network.
+run = "mise lock --check"
 
 [tasks."check:prettier"]
 run = "prettier --check ."

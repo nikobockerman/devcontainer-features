@@ -20,15 +20,15 @@ concurrency:
 
 jobs:
   mise-cache:
-    uses: ./.github/workflows/mise-prepare-cache.yaml
+    uses: $/.github/workflows/mise-prepare-cache.yaml
 
   checks:
     needs: mise-cache
-    uses: ./.github/workflows/checks.yaml
+    uses: $/.github/workflows/checks.yaml
 
   test-features:
     needs: mise-cache
-    uses: ./.github/workflows/test-features.yaml
+    uses: $/.github/workflows/test-features.yaml
 
   check:
     if: always()

@@ -15,10 +15,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
-            .github/actions/mise-project-setup
             mise.toml
 
       - name: Prepare cache
-        uses: ./.github/actions/mise-project-setup
+        uses: $/.github/actions/mise-project-setup
         with:
           cache-mode: "prepare"

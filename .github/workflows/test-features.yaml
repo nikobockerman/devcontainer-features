@@ -9,7 +9,7 @@ jobs:
   # devcontainer-feature.json, so that adding a feature adds its jobs.
   features:
     name: List features
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     outputs:
       features: ${{ steps.list.outputs.features }}

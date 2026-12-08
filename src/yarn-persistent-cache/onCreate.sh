@@ -2,9 +2,11 @@
 set -e
 
 mount_point="/mnt/yarn-persistent-cache"
+uid=$(id -u)
+gid=$(id -g)
 
 sudo() {
-    if [ "$(id -u)" -eq 0 ]; then
+    if [ "$uid" -eq 0 ]; then
         "$@"
     else
         command sudo "$@"
@@ -12,4 +14,4 @@ sudo() {
 }
 
 # Prepare mounted volume permissions
-sudo chown "$(id -un)":"$(id -gn)" "$mount_point"
+sudo chown "$uid:$gid" "$mount_point"

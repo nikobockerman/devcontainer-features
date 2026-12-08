@@ -2,6 +2,7 @@
 "npm:@devcontainers/cli" = "0.91.0"
 jactionlint = "2.6.0"
 jq = "1.8.2"
+jsonschema = "17.3.3"
 # Node.js for the tools mise installs from npm. Without this pin, they
 # run on whatever node is on PATH.
 node = "26.13.1"
@@ -18,12 +19,17 @@ lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 
 [tasks.check]
 depends = [
+    "check:feature-schema",
     "check:feature-versions",
     "check:jactionlint",
     "check:mise-lock",
     "check:prettier",
     "check:shellcheck"
 ]
+
+[tasks."check:feature-schema"]
+description = "Validate each devcontainer-feature.json against the Features schema"
+run = "scripts/check-feature-schema.sh"
 
 [tasks."check:feature-versions"]
 description = "Check that a feature changed since its release has a newer, unreleased version"

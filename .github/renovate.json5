@@ -31,6 +31,13 @@
       minimumReleaseAge: null,
     },
     {
+      description: "Keep the schema copy in step with the action's bundled schema",
+      matchPackageNames: ["devcontainers/action"],
+      prBodyNotes: [
+        "Check whether the Features schema bundled in the action changed. If it did, refresh `scripts/devContainerFeature.schema.json` as `scripts/check-feature-schema.sh` describes.",
+      ],
+    },
+    {
       description: "Track mise as a single stream of releases",
       matchPackageNames: ["jdx/mise"],
 

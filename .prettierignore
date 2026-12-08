@@ -4,3 +4,6 @@
 # records a digest of each, so reformatting one breaks the locked
 # install until `mise lock` records the new digest.
 /.mise/locks/
+# A copy of an upstream file, kept as is so that refreshing it is a
+# plain copy. See scripts/check-feature-schema.sh.
+/scripts/devContainerFeature.schema.json

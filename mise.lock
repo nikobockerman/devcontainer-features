@@ -48,6 +48,29 @@ url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012783"
 provenance = "github-attestations"
 
+[[tools.jsonschema]]
+version = "17.3.3"
+backend = "aqua:sourcemeta/jsonschema"
+specifiers = ["17.3.3"]
+
+[tools.jsonschema."platforms.linux-arm64"]
+checksum = "sha256:5e1f1324511fec432f33333ce1d6ca2f827a678c611657feac3670d81ebce608"
+checksum_source = "mise-versions"
+url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-linux-arm64.zip"
+url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917847"
+
+[tools.jsonschema."platforms.linux-x64"]
+checksum = "sha256:2b2f91d5b429ee8f440d11c0413a24d6acc1406d209989fb618e39f4ff1157ed"
+checksum_source = "mise-versions"
+url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917890"
+
+[tools.jsonschema."platforms.macos-arm64"]
+checksum = "sha256:bfe9d3ed08e0c9f779a9ac1e6c88f045ecac7adb20710338e28856d850e268b4"
+checksum_source = "mise-versions"
+url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-darwin-arm64.zip"
+url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917860"
+
 [[tools.node]]
 version = "26.13.1"
 backend = "core:node"

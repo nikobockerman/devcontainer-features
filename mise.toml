@@ -10,10 +10,11 @@ shellcheck = "0.11.0"
 
 [settings]
 # mise.lock records a download URL and checksum per platform. Lock the
-# platforms that run these tools: the CI runners and macOS on Apple
-# silicon. `mise lock` also adds the platform it runs on, but only the
-# platforms listed here are kept up to date and checked in CI.
-lockfile_platforms = ["linux-x64", "macos-arm64"]
+# platforms that run these tools: Linux on arm64 for the CI runners,
+# Linux on arm64 and x64 for containers, and macOS on Apple silicon.
+# `mise lock` also adds the platform it runs on, but only the platforms
+# listed here are kept up to date and checked in CI.
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 
 [tasks.check]
 depends = [

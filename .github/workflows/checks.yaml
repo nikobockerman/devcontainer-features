@@ -11,9 +11,9 @@ jobs:
   checks:
     name: Lint and validate
     # The same runner as Prepare Mise cache: mise-action keys its cache
-    # by the runner image, so on another runner this job would miss the
-    # cache and download every tool.
-    runs-on: ubuntu-26.04
+    # by the architecture and the runner image, so on another runner this
+    # job would miss the cache and download every tool.
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
 
     steps:

@@ -21,14 +21,6 @@ jobs:
     # A release takes under a minute once approved. ubuntu-slim also
     # stops any job at 15 minutes.
     timeout-minutes: 15
-    env:
-      # The dev container CLI that publishes the features. Without a pin,
-      # devcontainers/action installs the newest one from npm at release
-      # time. Keep it at the version in mise.toml, which the tests use.
-      # The depName matches the one Renovate gives the mise.toml entry,
-      # so both get the same branch and are updated in one PR.
-      # renovate: datasource=npm depName=npm:@devcontainers/cli packageName=@devcontainers/cli
-      DEVCONTAINER_CLI_VERSION: 0.91.0
     permissions:
       # Read the CI result of the released commit
       checks: read
@@ -77,9 +69,12 @@ jobs:
 
       - name: Publish Features
         uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1.4.4
-
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Without a version, the action installs the newest CLI from npm.
+          # Keep this at the version in mise.toml, which the tests use.
+          # renovate: datasource=npm depName=@devcontainers/cli
+          DEVCONTAINER_CLI_VERSION: 0.91.0
         with:
           base-path-to-features: "./src"
           devcontainer-cli-version: ${{ env.DEVCONTAINER_CLI_VERSION }}

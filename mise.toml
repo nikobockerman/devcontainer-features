@@ -1,4 +1,6 @@
 [tools]
+# release.yaml pins the same version for publishing. Renovate updates
+# both in one PR (groupName rule in .github/renovate.json5).
 "npm:@devcontainers/cli" = "0.91.0"
 jactionlint = "2.6.0"
 jq = "1.8.2"

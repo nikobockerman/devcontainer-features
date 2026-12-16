@@ -31,6 +31,11 @@
       minimumReleaseAge: null,
     },
     {
+      description: "Update the dev container CLI in mise.toml and release.yaml in one PR",
+      matchPackageNames: ["@devcontainers/cli"],
+      groupName: "dev container CLI",
+    },
+    {
       description: "Track mise as a single stream of releases",
       matchPackageNames: ["jdx/mise"],
 

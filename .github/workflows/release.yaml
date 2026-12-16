@@ -73,9 +73,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Without a version, the action installs the newest CLI from npm.
           # Keep this at the version in mise.toml, which the tests use.
-          # The depName matches the one Renovate gives the mise.toml entry,
-          # so both get the same branch and are updated in one PR.
-          # renovate: datasource=npm depName=npm:@devcontainers/cli packageName=@devcontainers/cli
+          # renovate: datasource=npm depName=@devcontainers/cli
           DEVCONTAINER_CLI_VERSION: 0.91.0
         with:
           base-path-to-features: "./src"

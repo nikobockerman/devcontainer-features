@@ -27,15 +27,20 @@ jobs:
       - name: Install tools
         uses: $/.github/actions/mise-project-setup
 
-      # A failing check fails the job when the group ends, after the
-      # other checks have finished, so one run shows every failure.
-      - parallel:
-          - name: Validate devcontainer-feature.json files
-            uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1.4.4
-            with:
-              validate-only: "true"
-              base-path-to-features: "./src"
+      # Not in the parallel group: the action parses the event payload
+      # file when it loads, and the runner rewrites that file whenever a
+      # step starts, so a sibling step could leave it empty mid-read.
+      # https://github.com/actions/runner/issues/4641
+      - name: Validate devcontainer-feature.json files
+        uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1.4.4
+        with:
+          validate-only: "true"
+          base-path-to-features: "./src"
 
+      # A failing check fails the job when the group ends, after the
+      # other checks have finished, so one run shows every failure in
+      # the group.
+      - parallel:
           - name: Run task - check:feature-versions
             run: mise run check:feature-versions
             shell: bash

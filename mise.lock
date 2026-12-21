@@ -71,6 +71,9 @@ aube = { path = ".mise/locks/npm-devcontainers-cli/0.91.0", digest = "sha256:957
 backend = "npm:@devcontainers/cli"
 specifiers = ["0.91.0"]
 
+[tools."npm:@devcontainers/cli".provenance]
+repository = "github.com/devcontainers/cli"
+
 [[tools.prettier]]
 version = "3.10.1"
 aube = { path = ".mise/locks/prettier/3.10.1", digest = "sha256:2d1e8d35e9c42e9df167e305f2f8d5fc6fa8ab982cf1070a7e5148d73b5c5534" }

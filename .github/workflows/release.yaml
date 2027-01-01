@@ -74,7 +74,7 @@ jobs:
           # Without a version, the action installs the newest CLI from npm.
           # Keep this at the version in mise.toml, which the tests use.
           # renovate: datasource=npm depName=@devcontainers/cli
-          DEVCONTAINER_CLI_VERSION: 0.91.0
+          DEVCONTAINER_CLI_VERSION: 0.93.0
         with:
           base-path-to-features: "./src"
           devcontainer-cli-version: ${{ env.DEVCONTAINER_CLI_VERSION }}

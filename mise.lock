@@ -75,10 +75,10 @@ specifiers = ["0.91.0"]
 repository = "github.com/devcontainers/cli"
 
 [[tools.prettier]]
-version = "3.10.1"
-aube = { path = ".mise/locks/prettier/3.10.1", digest = "sha256:2d1e8d35e9c42e9df167e305f2f8d5fc6fa8ab982cf1070a7e5148d73b5c5534" }
+version = "3.10.3"
+aube = { path = ".mise/locks/prettier/3.10.3", digest = "sha256:60536422fe59a2a25a90be783d6349c55d26a8f0d987d253e639e6470f3efe5a" }
 backend = "npm:prettier"
-specifiers = ["3.10.1"]
+specifiers = ["3.10.3"]
 
 [[tools.shellcheck]]
 version = "0.11.0"

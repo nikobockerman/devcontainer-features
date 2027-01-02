@@ -2,7 +2,7 @@
 # release.yaml pins the same version for publishing. Renovate updates
 # both in one PR (groupName rule in .github/renovate.json5).
 "npm:@devcontainers/cli" = "0.91.0"
-jactionlint = "2.6.0"
+jactionlint = "v3.1.0"
 jq = "1.8.2"
 # Node.js for the tools mise installs from npm. Without this pin, they
 # run on whatever node is on PATH.
